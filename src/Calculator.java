@@ -1,7 +1,23 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Calculator {
+    final private  Character[] characters = {
+            'C', '%', '⌫', '÷',
+            '7', '8', '9', '×',
+            '4', '5', '6', '-',
+            '1', '2', '3', '+',
+            '0', '.', '=',
+    };
+    final private Character[] specialCharacters = {
+            '=', 'C', '⌫'
+    };
 
     public Calculator(String title) {
         JFrame window = new JFrame(title);
@@ -20,17 +36,15 @@ public class Calculator {
         JPanel buttons = new JPanel(new GridLayout(5, 4, 8, 8));
         buttons.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
-        String[] caracters = {
-                "C", "%", "⌫", "÷",
-                "7", "8", "9", "×",
-                "4", "5", "6", "-",
-                "1", "2", "3", "+",
-                "0", ".", "=",
-        };
-
-        for (String text : caracters) {
-            JButton btn = new JButton(text);
+        for (Character character : this.characters) {
+            JButton btn = new JButton(String.valueOf(character));
             btn.setFont(new Font("Arial", Font.BOLD, 18));
+            btn.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    System.out.print(btn.getText());
+                }
+            });
             buttons.add(btn);
         }
 
