@@ -18,6 +18,7 @@ public class Calculator {
     final private Character[] specialCharacters = {
             '=', 'C', '⌫'
     };
+    private JTextField textField;
 
     public Calculator(String title) {
         JFrame window = new JFrame(title);
@@ -42,7 +43,7 @@ public class Calculator {
             btn.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    System.out.print(btn.getText());
+                    onClick(btn.getText());
                 }
             });
             buttons.add(btn);
@@ -75,7 +76,30 @@ public class Calculator {
         textField.setFont(new Font("Arial", Font.BOLD, 28));
         textField.setHorizontalAlignment(JTextField.RIGHT);
         textField.setPreferredSize(new Dimension(0, 60));
+        this.textField = textField;
 
         return textField;
+    }
+
+    private void onClick(String character) {
+        // Apaga tudo
+        if ( character.equals("C") ) {
+            this.textField.setText("");
+        } else if ( character.equals("⌫") ) {
+            String content = this.textField.getText();
+            content = content.replace(String.valueOf(content.charAt(content.length() - 1)), "");
+            this.textField.setText(content);
+        } else if ( character.equals("=") ) {
+            this.makeOperation();
+        } else { // Os outros caracteres são adicionados no texto
+            String content = this.textField.getText();
+            content += character;
+            this.textField.setText(content);
+        }
+    }
+
+    private void makeOperation() {
+        String content = this.textField.getText();
+        System.out.print(content);
     }
 }
