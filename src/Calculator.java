@@ -6,9 +6,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Calculator {
-    final private  Character[] characters = {
+    final private Character[] characters = {
             'C', '%', '⌫', '÷',
             '7', '8', '9', '×',
             '4', '5', '6', '-',
@@ -18,6 +20,7 @@ public class Calculator {
     final private Character[] specialCharacters = {
             '=', 'C', '⌫'
     };
+    private final Pattern calcRegex = Pattern.compile("([0-9]+|[×÷+\\-])");
     private JTextField textField;
 
     public Calculator(String title) {
@@ -35,7 +38,7 @@ public class Calculator {
 
     private void buildCalculatorButtonsIn(JFrame window) {
         JPanel buttons = new JPanel(new GridLayout(5, 4, 8, 8));
-        buttons.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        buttons.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         for (Character character : this.characters) {
             JButton btn = new JButton(String.valueOf(character));
@@ -66,7 +69,7 @@ public class Calculator {
 
     private JLabel buildTextFieldLabel() {
         JLabel label = new JLabel("Calculadora");
-        label.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        label.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
         return label;
     }
@@ -83,13 +86,13 @@ public class Calculator {
 
     private void onClick(String character) {
         // Apaga tudo
-        if ( character.equals("C") ) {
+        if (character.equals("C")) {
             this.textField.setText("");
-        } else if ( character.equals("⌫") ) {
+        } else if (character.equals("⌫")) {
             String content = this.textField.getText();
             content = content.replace(String.valueOf(content.charAt(content.length() - 1)), "");
             this.textField.setText(content);
-        } else if ( character.equals("=") ) {
+        } else if (character.equals("=")) {
             this.makeOperation();
         } else { // Os outros caracteres são adicionados no texto
             String content = this.textField.getText();
@@ -100,6 +103,11 @@ public class Calculator {
 
     private void makeOperation() {
         String content = this.textField.getText();
-        System.out.print(content);
+        Matcher m = this.calcRegex.matcher(content);
+
+        System.out.println(content);
+        while (m.find()) {
+            System.out.print(m.group() + "\n");
+        }
     }
 }
